@@ -1,0 +1,57 @@
+# Configurações para upload de vídeos grandes
+# Coloque este arquivo como .htaccess na raiz do projeto
+
+# Aumentar limites de upload
+php_value upload_max_filesize 50M
+php_value post_max_size 50M
+php_value max_execution_time 300
+php_value max_input_time 300
+php_value memory_limit 256M
+
+# Permitir uploads de vídeo MP4
+AddType video/mp4 .mp4
+
+# Headers de segurança para uploads
+<FilesMatch "\.(jpg|jpeg|png|gif|mp4)$">
+    Header set X-Content-Type-Options nosniff
+    Header set X-Frame-Options DENY
+</FilesMatch>
+
+# Proteger diretório de uploads contra execução de PHP
+<Directory "uploads">
+    <Files "*.php">
+        Order Deny,Allow
+        Deny from all
+    </Files>
+    <Files "*.phtml">
+        Order Deny,Allow
+        Deny from all
+    </Files>
+    <Files "*.php3">
+        Order Deny,Allow
+        Deny from all
+    </Files>
+    <Files "*.php4">
+        Order Deny,Allow
+        Deny from all
+    </Files>
+    <Files "*.php5">
+        Order Deny,Allow
+        Deny from all
+    </Files>
+</Directory>
+
+# Compressão GZIP para arquivos grandes
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Cache para arquivos de mídia
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType video/mp4 "access plus 1 month"
+</IfModule>

@@ -1,0 +1,62 @@
+User-agent: *
+Allow: /
+
+# Bloquear páginas administrativas
+Disallow: /admin/
+Disallow: /admin_escorts.php
+Disallow: /dashboard.php
+Disallow: /auth.php
+Disallow: /login.php
+
+# Bloquear arquivos de sistema
+Disallow: /config/
+Disallow: /includes/
+Disallow: /*.sql
+Disallow: /*.log
+Disallow: /backup/
+Disallow: /temp/
+Disallow: /cache/
+
+# Bloquear parâmetros desnecessários para SEO
+Disallow: /*?logout=
+Disallow: /*?session=
+Disallow: /*?token=
+Disallow: /*?debug=
+
+# Permitir recursos importantes
+Allow: /css/
+Allow: /js/
+Allow: /images/
+Allow: /uploads/
+Allow: /assets/
+
+# Permitir páginas públicas importantes
+Allow: /index.php
+Allow: /cidade.php
+Allow: /perfil.php
+Allow: /unete.php
+
+# Sitemap
+Sitemap: https://tocameya.com/sitemap.xml
+
+# Crawl-delay para não sobrecarregar servidor
+Crawl-delay: 1
+
+# User-agents específicos
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 2
+
+# Bloquear bots maliciosos conhecidos
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /

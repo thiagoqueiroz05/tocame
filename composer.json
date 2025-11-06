@@ -1,0 +1,6 @@
+{
+    "name": "u333528817/public_html",
+    "require": {
+        "stripe/stripe-php": "^17.6"
+    }
+}
